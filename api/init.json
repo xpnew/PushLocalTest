@@ -1,0 +1,156 @@
+{
+	"homeInfo": {
+		"title": "首页",
+		"href": ""
+	},
+	"logoInfo": {
+		"title": "膳蔻后台管理",
+		"href": ""
+	},
+	"menuInfo": [{
+		"title": "基本信息维护",
+		"href": "javascript:;",
+		"icon": "fa fa-address-book",
+		"target": "_self",
+		"child": [{
+				"title": "职员信息",
+				"href": "pages/emplyess.html",
+				"icon": "fa fa-user",
+				"target": "_self"
+			},
+			{
+				"title": "供应商信息",
+				"href": "pages/supplier.html",
+				"icon": "fa fa-sitemap",
+				"target": "_self"
+			}
+		]
+	}, 
+	{
+		"title": "采购流程管理",
+		"href": "javaScript:;",
+		"icon": "fa fa-sort-amount-desc",
+		"target": "_self",
+		"child": [{
+				"title": "上报商品",
+				"href": "pages/circuit.html",
+				"icon": "fa fa-envelope-o",
+				"target": "_self"
+			},
+
+			{
+				"title": "供应商报价",
+				"href": "pages/circuitprice.html",
+				"icon": "fa fa-balance-scale",
+				"target": "_self"
+			}
+		]
+	},
+	{
+		"title": "审批",
+		"href": "javascript:;", 
+		"icon": "fa fa-briefcase",
+		"target": "_self",
+		"child": [{
+				"title": "平台请购审批",
+				"href": "pages/private.html",
+				"icon": "fa fa-gavel",
+				"target": "_self"
+			},
+			{
+				"title": "供应商注册审核",
+				"href": "pages/supliercreate.html",
+				"icon": "fa fa-code-fork",
+				"target": "_self"
+			},
+			{
+				"title": "供应商报价审批",
+				"href": "pages/suplieprice.html",
+				"icon": "fa fa-bell",
+				"target": "_self"
+			}
+		]
+	},
+	{
+		"title": "供应商流程管理",
+		"href": "",
+		"icon": "fa fa-users",
+		"target": "_self",
+		"child": [{
+				"title": "采购订单查看",
+				"href": "pages/suppliercollaboration.html",
+				"icon": "fa fa-folder-o",
+				"target": "_self"
+			},
+			{
+				"title": "发货状态",
+				"href": "pages/send.html",
+				"icon": "fa fa-external-link-square",
+				"target": "_self"
+			},
+			{
+				"title": "验收入库",
+				"href": "pages/getin.html",
+				"icon": "fa fa-archive",
+				"target": "_self"
+			}
+		]
+	}, 
+	{
+		"title": "合同管理",
+		"href": "javaScript:;",
+		"icon": "fa fa-file-text-o",
+		"target": "_self",
+		"child": [{
+				"title": "采购合同",
+				"href": "pages/contract.html",
+				"icon": "fa fa-clone",
+				"target": "_self"
+			},
+			{
+				"title": "销售合同",
+				"href": "pages/contractself.html",
+				"icon": "fa fa-file-o",
+				"target": "_self"
+			},
+			{
+				"title": "电子签章",
+				"href": "pages/access.html",
+				"icon": "fa fa-files-o",
+				"target": "_self"
+			}
+		]
+	}, {
+		"title": "预警中心",
+		"href": "pages/warm.html",
+		"icon": "fa fa-warning",
+		"target": "_self",
+		"child": [{
+				"title": "资质到期预警",
+				"href": "pages/warm_data.html",
+				"icon": "fa fa-warning",
+				"target": "_self"
+			},
+			{
+				"title": "合同到期预警",
+				"href": "pages/warm_circuit.html",
+				"icon": "fa fa-warning",
+				"target": "_self"
+			}]
+	}, {
+		"title": "供应商评比",
+		"href": "pages/performance.html",
+		"icon": "fa fa-bar-chart",
+		"target": "_self"
+	}, {
+		"title": "供应商采购反馈",
+		"href": "pages/setlapproval.html",
+		"icon": "fa fa-circle-o-notch",
+		"target": "_self"
+	}, {
+		"title": "单据流程进度表",
+		"href": "pages/cargoget.html",
+		"icon": "fa fa-cubes",
+		"target": "_self"
+	}]
+}

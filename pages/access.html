@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title></title>
+		<link rel="stylesheet" href="../lib/layui-v2.11.2/css/layui.css" media="all">
+		<link rel="stylesheet" href="../css/public.css" media="all">
+		<link rel="stylesheet" href="../css/pagescss/butjumpup.css" />
+	</head>
+	<body>
+		<div class="layuimini-container">
+			<div class="layuimini-main">
+
+				<fieldset class="table-search-fieldset">
+					<legend>搜索信息</legend>
+					<div style="margin: 10px 10px 10px 10px">
+						<form class="layui-form layui-form-pane" action="">
+							<div class="layui-form-item">
+								<div class="layui-inline">
+									<label class="layui-form-label">合同编号</label>
+									<div class="layui-input-inline">
+										<input type="text" name="username" autocomplete="off" class="layui-input">
+									</div>
+								</div>
+								<div class="layui-inline">
+									<label class="layui-form-label">签订公司</label>
+									<div class="layui-input-inline">
+										<input type="text" name="sex" autocomplete="off" class="layui-input">
+									</div>
+								</div>
+								<div class="layui-inline">
+									<label class="layui-form-label">负责人</label>
+									<div class="layui-input-inline">
+										<input type="text" name="city" autocomplete="off" class="layui-input">
+									</div>
+								</div>
+								<div class="layui-inline">
+									<label class="layui-form-label">合同日期</label>
+									<div class="layui-input-inline">
+										<input type="text" name="classify" autocomplete="off" class="layui-input">
+									</div>
+								</div>
+								<div class="layui-inline">
+									<button type="submit" class="layui-btn layui-btn-primary" lay-submit
+										lay-filter="data-search-btn"><i class="layui-icon"></i> 搜 索</button>
+								</div>
+							</div>
+						</form>
+					</div>
+				</fieldset>
+
+				<script type="text/html" id="toolbarDemo">
+					<div class="layui-btn-container">
+						<button class="layui-btn layui-btn-normal layui-btn-sm data-add-btn" lay-event="add" id="modalBtn"> 添加
+						</button>
+					</div>
+				
+				
+					 <div class="modal-overlay" id="modalOverlay">
+					            <div class="modal">
+					                <div class="modal-header">
+					                    <h2>添加新签章</h2>
+					                    <button class="close-btn" id="closeModal">
+					                        <i class="fas fa-times"></i>
+					                    </button>
+					                </div>
+					                <div class="modal-content">
+					                    <div class="inpdi">
+					                        <label for="name">签订公司:</label>
+					                        <input type="text" class="empnameinp" id="name" placeholder="请输入公司名称">
+					                    </div>
+					                    <div class="inpdi">
+					                        <label for="company">所属公司:</label>
+											<input type="text" class="empnameinp" id="position" placeholder="请输入所属公司">
+					                    </div>
+										<div class="inpdi">
+										    <label for="company">负责人:</label>
+											<input type="text" class="empnameinp" id="position" placeholder="请输入签订负责人">
+										</div>
+										<div class="inpdi">
+										    <label for="position">签章日期:</label>
+											<input type="text" class="empnameinp" id="position" placeholder="请输入签订日期">
+					                </div>
+					                <div class="modal-footer">
+					                    <button class="btn btn-tertiary">
+					                        <i class="fas fa-times-circle"></i> 取消
+					                    </button>
+					                    <button class="btn btn-primary">
+					                        <i class="fas fa-check-circle"></i> 确认添加
+					                    </button>
+					                </div>
+					            </div>
+					        </div>
+					    </div>
+				</script>
+
+				<table class="layui-hide" id="currentTableId" lay-filter="currentTableFilter"></table>
+
+				<script type="text/html" id="currentTableBar">
+					<a class="layui-btn layui-btn-normal layui-btn-xs data-count-edit" lay-event="edit">编辑</a>
+					<a class="layui-btn layui-btn-xs layui-btn-danger data-count-delete" lay-event="delete">删除</a>
+				</script>
+				<script type="text/html" id="inner">
+					<a class="layui-btn layui-btn-normal layui-btn-xs data-count-edit" lay-event="edit">详情</a>
+				</script>
+
+			</div>
+		</div>
+		<script src="../lib/layui-v2.11.2/layui.js" charset="utf-8"></script>
+		<script>
+			layui.use(['form', 'table', 'jquery'], function() {
+				let $ = layui.jquery,
+					form = layui.form,
+					table = layui.table;
+				table.render({
+					elem: '#currentTableId',
+					toolbar: '#toolbarDemo',
+					data: [
+						{
+								'orderby': '张三',
+								'contractid':'2301',
+								'contractname':'朱八',
+								'contractdata':'2003.10.22',
+								'contractname':'热貌公司'
+							},
+							{
+								'orderby': '李四',
+								'contractid':'2302',
+								'contractname':'朱八',
+								'contractdata':'2001.02.15',
+								'contractname':'热貌公司'
+							},
+							{
+								'orderby': '王五',
+								'contractid':'2303',
+								'contractname':'朱八',
+								'contractdata':'2012.05.15',
+								'contractname':'热貌公司'
+							},
+							{
+								'orderby': '任六',
+								'contractid':'2304',
+								'contractname':'朱八',
+								'contractdata':'2015.02.15',
+								'contractname':'热貌公司'
+							},
+						
+					],
+					defaultToolbar: [],
+					cols: [
+						[{
+								type: 'numbers',
+								title: '序号'
+							},
+							{
+								field: 'contractid',
+								title: '合同编号',
+								align: 'center'
+							},
+							{
+								field: 'contractname',
+								title: '签订公司',
+								align: 'center'
+							},
+							{
+								field: 'contractdata',
+								title: '合同日期',
+								align: 'center'
+							},
+							{
+								field: 'orderby',
+								title: '负责人',
+								align: 'center'
+							},
+							{
+								title: '合同详情',
+								toolbar: '#inner',
+								align: 'center'
+							},
+							{
+								title: '操作',
+								toolbar: '#currentTableBar',
+								align: 'center'
+							}
+						]
+					],
+					page: true,
+					limit: 15,
+					limits: [10, 15, 20, 25, 50, 100],
+					skin: 'grid',
+					height: 'full-170'
+				});
+				form.on('submit(data-search-btn)', function(obj) {
+					return false;
+				});
+				const modalOverlay = document.getElementById('modalOverlay');
+				const closeModal = document.getElementById('closeModal');
+				modalBtn.addEventListener('click', () => {
+					modalOverlay.classList.add('active');
+					document.body.style.overflow = 'hidden'; // 防止背景滚动
+				});
+				
+				// 关闭模态框
+				closeModal.addEventListener('click', () => {
+					modalOverlay.classList.remove('active');
+					document.body.style.overflow = 'auto';
+				});
+				
+				// 点击遮罩层关闭模态框
+				modalOverlay.addEventListener('click', (e) => {
+					if (e.target === modalOverlay) {
+						modalOverlay.classList.remove('active');
+						document.body.style.overflow = 'auto';
+					}
+				});
+				
+				// 按ESC键关闭模态框
+				document.addEventListener('keydown', (e) => {
+					if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
+						modalOverlay.classList.remove('active');
+						document.body.style.overflow = 'auto';
+					}
+				});
+				
+				// 显示通知
+				notificationBtn.addEventListener('click', () => {
+					notification.classList.add('active');
+					// 3秒后自动隐藏
+					setTimeout(() => {
+						notification.classList.remove('active');
+					}, 3000);
+				});
+				
+				// 打开侧边栏
+				sidebarBtn.addEventListener('click', () => {
+					sidebar.classList.add('active');
+				});
+				
+				// 关闭侧边栏
+				closeSidebar.addEventListener('click', () => {
+					sidebar.classList.remove('active');
+				});
+				
+				// 按ESC键关闭侧边栏
+				document.addEventListener('keydown', (e) => {
+					if (e.key === 'Escape' && sidebar.classList.contains('active')) {
+						sidebar.classList.remove('active');
+					}
+				});
+			});
+		</script>
+	</body>
+</html>

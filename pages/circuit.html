@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<title></title>
+		<link rel="stylesheet" href="../lib/layui-v2.11.2/css/layui.css" media="all">
+		<link rel="stylesheet" href="../css/public.css" media="all">
+	</head>
+	<body>
+		<div class="layuimini-container">
+			<div class="layuimini-main">
+
+				<fieldset class="table-search-fieldset">
+					<legend>上报申请</legend>
+					<div style="margin: 10px 10px 10px 10px">
+						<form class="layui-form layui-form-pane" action="">
+							<div class="layui-form-item">
+								<div class="layui-inline">
+									<label class="layui-form-label">商品名称</label>
+									<div class="layui-input-inline">
+									<!-- 	<input type="text" name="username" autocomplete="off" class="layui-input"> -->
+									<select name="" id="">
+										<option>鸭梨</option>
+										<option>苹果</option>
+										<option>桃子</option>
+									</select>
+									</div>
+								</div>
+								<div class="layui-inline">
+									<label class="layui-form-label">数量</label>
+									<div class="layui-input-inline">
+										<!-- <input type="text" name="sex" autocomplete="off" class="layui-input"> -->
+										<select name="" id="">
+											<option>50斤</option>
+											<option>100斤</option>
+											<option>200斤</option>
+										</select>
+									</div>
+								</div>
+								<div class="layui-inline">
+									<label class="layui-form-label">负责人</label>
+									<div class="layui-input-inline">
+										<input type="text" name="city" autocomplete="off" class="layui-input">
+									</div>
+								</div>
+<!-- 								<div class="layui-inline">
+									<label class="layui-form-label">是否处理</label>
+									<div class="layui-input-inline">
+										<input type="text" name="classify" autocomplete="off" class="layui-input">
+									</div>
+								</div> -->
+								<div class="layui-inline">
+									<button type="submit" class="layui-btn layui-btn-primary" lay-submit
+										lay-filter="data-search-btn"><i class="layui-icon"></i> 上报</button>
+								</div>
+							</div>
+							
+						</form>
+					</div>
+				</fieldset>
+
+		<!-- 		<script type="text/html" id="toolbarDemo">
+					<div class="layui-btn-container">
+						<button class="layui-btn layui-btn-normal layui-btn-sm data-add-btn" lay-event="add"> 添加 </button>
+					</div>
+				</script> -->
+
+				<table class="layui-hide" id="currentTableId" lay-filter="currentTableFilter"></table>
+
+				<script type="text/html" id="currentTableBar">
+					
+					<a class="layui-btn layui-btn-normal layui-btn-xs data-count-edit" lay-event="edit">修改</a>
+					<a class="layui-btn layui-btn-xs layui-btn-danger data-count-delete" lay-event="delete">撤回上报</a>
+				</script>
+				<script type="text/html" id="inner">
+					<a class="layui-btn layui-btn-normal layui-btn-xs data-count-edit" lay-event="edit">详情</a>
+				</script>
+					
+			</div>
+		</div>
+		<script src="../lib/layui-v2.11.2/layui.js" charset="utf-8"></script>
+		<script>
+			layui.use(['form', 'table', 'jquery'], function() {
+				let $ = layui.jquery,
+					form = layui.form,
+					table = layui.table;
+				table.render({
+					elem: '#currentTableId',
+					toolbar: '#toolbarDemo',
+					data: [
+						{
+								'circuitid':'2301',
+								'orderemp':'朱八',
+								'orderitim':'橙子',
+								'orderweight':'500'
+							},
+							{
+								'circuitid':'2302',
+								'orderemp':'朱八',
+								'orderitim':'橙子',
+								'orderweight':'100'
+							},
+							{
+								'circuitid':'2303',
+								'orderemp':'朱八',
+								'orderitim':'橙子',
+								'orderweight':'50'
+							},
+							{
+								'circuitid':'2304',
+								'orderemp':'朱八',
+								'orderitim':'橙子',
+								'orderweight':'50'
+							},
+						
+					],
+					defaultToolbar: [],
+					cols: [
+						[{
+								type: 'numbers',
+								title: '序号'
+							},
+							{
+								field: 'circuitid',
+								title: '上报单号',
+								align: 'center'
+							},
+							{
+								field: 'orderemp',
+								title: '负责人',
+								align: 'center'
+							},
+							{
+								field: 'orderitim',
+								title: '商品名称',
+								align: 'center'
+							},
+							{
+								field: 'orderweight',
+								title: '商品重量',
+								align: 'center'
+							},
+							{
+								title: '订单详情',
+								toolbar: '#inner',
+								align: 'center'
+							},
+							{
+								title: '操作',
+								toolbar: '#currentTableBar',
+								align: 'center'
+							}
+						]
+					],
+					page: true,
+					limit: 15,
+					limits: [10, 15, 20, 25, 50, 100],
+					skin: 'grid',
+					height: 'full-170'
+				});
+				form.on('submit(data-search-btn)', function(obj) {
+					return false;
+				});
+				
+			});
+		</script>
+	</body>
+</html>
